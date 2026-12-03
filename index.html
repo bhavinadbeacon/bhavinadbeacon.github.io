@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bhavin Test Store</title>
+
+  <!-- AB Start -->
+  <script>
+  function abStartRenderingScript() {
+    var t = document.createElement("script");
+    t.src = "https://test7.adbeacon.com/os/k6ct0ltx21tl3tz8?" + Date.now();
+    t.async = true;
+    document.head.append(t);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", abStartRenderingScript);
+  } else {
+    abStartRenderingScript();
+  }
+  </script>
+  <!-- End AB -->
+</head>
+<body>
+  <h1>Bhavin Test Store</h1>
+  <p><a href="quote.html">Get a quote</a></p>
+</body>
+</html>

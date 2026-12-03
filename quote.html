@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get a Quote</title>
+
+  <!-- AB Start -->
+  <script>
+  function abStartRenderingScript() {
+    var t = document.createElement("script");
+    t.src = "https://test7.adbeacon.com/os/k6ct0ltx21tl3tz8?" + Date.now();
+    t.async = true;
+    document.head.append(t);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", abStartRenderingScript);
+  } else {
+    abStartRenderingScript();
+  }
+  </script>
+  <!-- End AB -->
+</head>
+<body>
+  <h1>Get a Quote</h1>
+
+  <script>
+  (function () {
+    var leadId = 'abl_' + crypto.randomUUID();
+
+    window.addEventListener('hs-form-event:on-ready', function (e) {
+      HubSpotFormsV4.getFormFromEvent(e).setFieldValue('0-1/adbeacon_lead_id', [leadId]);
+    });
+
+    window.addEventListener('hs-form-event:on-submission:success', async function (e) {
+      var v = {};
+      (await HubSpotFormsV4.getFormFromEvent(e).getFormFieldValues()).forEach(function (f) {
+        v[f.name.replace('0-1/', '')] = f.value;
+      });
+      sessionStorage.setItem('adBeaconLeadId', leadId);
+      sessionStorage.setItem('abHubspotLead', JSON.stringify({
+        form_id: e.detail.formId,
+        form_name: 'GitHub quote',
+        email: v.email,
+        phone: v.phone,
+        first_name: v.firstname,
+        last_name: v.lastname
+      }));
+      window.location.href = 'lead-thank-you.html';
+    });
+  })();
+  </script>
+  <script src="https://js-na2.hsforms.net/forms/embed/248192319.js" defer></script>
+  <div class="hs-form-frame" data-region="na2" data-form-id="202a156e-d351-45a3-8868-75e514fe2d12" data-portal-id="248192319"></div>
+</body>
+</html>
